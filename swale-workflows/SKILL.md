@@ -1,0 +1,63 @@
+---
+name: swale-workflows
+description: "Writes and changes Swale workflow definitions, the YAML files that say which tasks a run starts, in what order and on which compute type, with inputs, expressions, if and for_each tasks, secrets and images from private registries. Use when the user asks to create, edit, review or fix a Swale workflow file."
+license: MIT
+metadata:
+  source: "https://docs.swale.io"
+  updated: "2026-12-01"
+---
+
+# Swale workflow files
+
+A workflow definition is a YAML file. Its `blocks` hold tasks, and each task that runs a container names a task definition in `uses`. Within a block, `start_on` orders the tasks, and `terminate_on` stops a task once the tasks it lists finish. An if task and a `for_each` task run no container: one chooses a block to enter, the other runs a block for each item of a list.
+
+## Writing a workflow file
+
+1. Please read [Workflow definition syntax](https://docs.swale.io/reference/workflow-definition-syntax.md) first. Its upload checks list what makes an upload fail, such as an unknown key, a task key used twice in the workflow, or a `start_on` that names a task in another block.
+2. `uses` names a task definition by its address, `<account>/<task-definition>@<version>`, where `<task-definition>` is the name it was published under, not the title in its file.
+3. `compute_type` names one of the [compute types](https://docs.swale.io/explanation/core-concepts.md#compute-types), spelled exactly, and a task can set its own.
+4. A task's `args` give values to the inputs its task definition declares, and may hold expressions such as `${{inputs.<name>}}` and `${{tasks.<key>.outputs.<name>}}`. [Expression language](https://docs.swale.io/reference/expression-language.md) lists what an expression can read, and [Expression functions](https://docs.swale.io/reference/expression-functions.md) its functions.
+5. For a branch or a loop, [Control flow](https://docs.swale.io/reference/control-flow.md) describes if tasks and `for_each` tasks.
+6. A secret reaches a task as `${{secrets.<name>}}` in one of its `args`. [Use secrets in workflows](https://docs.swale.io/how-to-guides/use-secrets-in-workflows.md) says where the secret comes from.
+7. A task whose image is on a private registry gives the credentials to pull it in `image_credentials`; see [Use a task image from a private registry](https://docs.swale.io/how-to-guides/use-a-task-image-from-a-private-registry.md).
+
+To find a task definition to run, the `swale-cli` skill can list the account's own, and public ones are on Swale Hub.
+
+## When the file is ready
+
+Uploading the file and starting a run are the `swale-cli` skill's work. A task definition the workflow needs that does not exist yet is the `swale-task-definitions` skill's.
+
+## Reading the docs
+
+- Every hand-written page has a Markdown copy at its address with `.md` added (the docs home's is https://docs.swale.io/index.md), and [llms-full.txt](https://docs.swale.io/llms-full.txt) holds the copy of every page [llms.txt](https://docs.swale.io/llms.txt) lists, in one file. Each copy opens with a short note: the page's kind, what it covers, and the CLI reference sections for the commands it uses.
+- The generated API reference has no Markdown copies; the [OpenAPI document](https://docs.swale.io/openapi/backend.json) describes the HTTP API.
+
+## Facts that are easy to get wrong, about workflow files
+
+- Every value an expression reads is text: an input set to `false` holds the text `false`, so it is compared with `'false'`.
+- A task's `uses` without `@<version>` takes the version published most recently when the workflow is uploaded, and a newer version reaches the workflow only when it is uploaded or imported again.
+- A task that declares `terminate_on` has no outputs and exports nothing, since what it writes to `$WORKFLOW_TASK_OUTPUT` and `$WORKFLOW_ENV` is discarded; the tasks that wait on it reach it at `${{tasks.<key>.ip-address}}`.
+
+## Docs pages
+
+Each link opens the page's Markdown copy.
+
+- [Workflow definition syntax](https://docs.swale.io/reference/workflow-definition-syntax.md): Defines the YAML format of a workflow definition, with its fields, inputs, blocks, task properties, dependencies, image credentials and upload checks.
+- [Expression language](https://docs.swale.io/reference/expression-language.md): Defines the ${{ }} expression syntax, the values an expression can read, and its operators, literals, property and index access, and truthiness.
+- [Expression functions](https://docs.swale.io/reference/expression-functions.md): Lists the functions an expression can call, such as format, contains, startsWith, toJSON and fromJSON, with their arguments and results.
+- [Control flow](https://docs.swale.io/reference/control-flow.md): Gives the syntax, rules and run-time behaviour of the if and for_each control tasks, and how they appear in a run's Workflow Graph.
+- [Core concepts](https://docs.swale.io/explanation/core-concepts.md): Swale is made of accounts, projects, repositories, workflows, runs, tasks, task definitions and compute types; this shows how they fit together.
+- [How expressions work](https://docs.swale.io/explanation/how-expressions-work.md): Expressions are resolved when each task starts, and every value they read is text, which shapes comparisons and truthiness.
+- [How control flow works](https://docs.swale.io/explanation/how-control-flow-works.md): A workflow's tasks are grouped in blocks, and if and for_each tasks run a block inside themselves; this is how outputs and failures cross blocks.
+- [Use expressions in task arguments](https://docs.swale.io/how-to-guides/use-expressions-in-task-arguments.md): Pass run inputs, other tasks' outputs, functions and fallbacks into a task's arguments with expressions.
+- [Use conditional logic in workflows](https://docs.swale.io/how-to-guides/use-conditional-logic-in-workflows.md): Branch a workflow with an if task, on another task's output or on a run input, and check which branch a run took.
+- [Iterate over a list with for_each](https://docs.swale.io/how-to-guides/iterate-over-a-list-with-for-each.md): Run a block of tasks once for each item in a list, from another task's output or a run input, and inspect each iteration.
+- [Use secrets in workflows](https://docs.swale.io/how-to-guides/use-secrets-in-workflows.md): Pass a secret's value to a task through its arguments, check that the value is masked in the task's log, and override an account secret for one project.
+- [Use a task image from a private registry](https://docs.swale.io/how-to-guides/use-a-task-image-from-a-private-registry.md): Keep a private registry's username and password in secrets, and give a workflow's task the credentials to pull its image.
+- [Cache files between runs](https://docs.swale.io/how-to-guides/cache-files-between-runs.md): Use a repository tag as a cache for dependencies and build outputs that a workflow would otherwise rebuild on every run.
+- [Import a workflow from GitHub](https://docs.swale.io/how-to-guides/import-workflow-from-github.md): Import a workflow definition from a file in a connected GitHub repository, and re-import it when the file changes.
+- [Run your first workflow](https://docs.swale.io/tutorials/run-your-first-workflow.md): Write a workflow that runs your task definition, upload it to your project, start a run, watch it complete, and read the task's log.
+
+---
+
+These notes match the Swale docs as of 2026-12-01. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
