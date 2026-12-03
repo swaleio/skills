@@ -4,7 +4,7 @@ description: "Writes and changes Swale workflow definitions, the YAML files that
 license: MIT
 metadata:
   source: "https://docs.swale.io"
-  updated: "2026-12-01"
+  updated: "2026-12-03"
 ---
 
 # Swale workflow files
@@ -23,13 +23,15 @@ A workflow definition is a YAML file. Its `blocks` hold tasks, and each task tha
 
 To find a task definition to run, the `swale-cli` skill can list the account's own, and public ones are on Swale Hub.
 
+[Examples](https://docs.swale.io/examples.md) holds complete workflows to start from, one page per machine-learning job, each with its whole workflow file.
+
 ## When the file is ready
 
 Uploading the file and starting a run are the `swale-cli` skill's work. A task definition the workflow needs that does not exist yet is the `swale-task-definitions` skill's.
 
 ## Reading the docs
 
-- Every hand-written page has a Markdown copy at its address with `.md` added (the docs home's is https://docs.swale.io/index.md), and [llms-full.txt](https://docs.swale.io/llms-full.txt) holds the copy of every page [llms.txt](https://docs.swale.io/llms.txt) lists, in one file. Each copy opens with a short note: the page's kind, what it covers, and the CLI reference sections for the commands it uses.
+- Every page but the generated API reference has a Markdown copy at its address with `.md` added (the docs home's is https://docs.swale.io/index.md), and [llms-full.txt](https://docs.swale.io/llms-full.txt) holds the copy of every page [llms.txt](https://docs.swale.io/llms.txt) lists, in one file. Each copy opens with a short note: the page's kind, what it covers, and the CLI reference sections for the commands it uses.
 - The generated API reference has no Markdown copies; the [OpenAPI document](https://docs.swale.io/openapi/backend.json) describes the HTTP API.
 
 ## Facts that are easy to get wrong, about workflow files
@@ -57,7 +59,8 @@ Each link opens the page's Markdown copy.
 - [Cache files between runs](https://docs.swale.io/how-to-guides/cache-files-between-runs.md): Use a repository tag as a cache for dependencies and build outputs that a workflow would otherwise rebuild on every run.
 - [Import a workflow from GitHub](https://docs.swale.io/how-to-guides/import-workflow-from-github.md): Import a workflow definition from a file in a connected GitHub repository, and re-import it when the file changes.
 - [Run your first workflow](https://docs.swale.io/tutorials/run-your-first-workflow.md): Write a workflow that runs your task definition, upload it to your project, start a run, watch it complete, and read the task's log.
+- [Examples](https://docs.swale.io/examples.md): Start from a complete workflow for a machine-learning job, with its steps, inputs and output, its workflow file and the commands that run it.
 
 ---
 
-These notes match the Swale docs as of 2026-12-01. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
+These notes match the Swale docs as of 2026-12-03. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.

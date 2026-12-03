@@ -4,7 +4,7 @@ description: "Runs the swale CLI to work with Swale, a platform that runs workfl
 license: MIT
 metadata:
   source: "https://docs.swale.io"
-  updated: "2026-12-01"
+  updated: "2026-12-03"
 ---
 
 # Swale CLI
@@ -43,7 +43,7 @@ Writing or changing a workflow file is the `swale-workflows` skill's work, and a
 
 ## Reading the docs
 
-- Every hand-written page has a Markdown copy at its address with `.md` added (the docs home's is https://docs.swale.io/index.md), and [llms-full.txt](https://docs.swale.io/llms-full.txt) holds the copy of every page [llms.txt](https://docs.swale.io/llms.txt) lists, in one file. Each copy opens with a short note: the page's kind, what it covers, and the CLI reference sections for the commands it uses.
+- Every page but the generated API reference has a Markdown copy at its address with `.md` added (the docs home's is https://docs.swale.io/index.md), and [llms-full.txt](https://docs.swale.io/llms-full.txt) holds the copy of every page [llms.txt](https://docs.swale.io/llms.txt) lists, in one file. Each copy opens with a short note: the page's kind, what it covers, and the CLI reference sections for the commands it uses.
 - The generated API reference has no Markdown copies; the [OpenAPI document](https://docs.swale.io/openapi/backend.json) describes the HTTP API.
 
 ## Facts that are easy to get wrong, about the CLI
@@ -96,4 +96,4 @@ Each link opens the page's Markdown copy.
 
 ---
 
-These notes match the Swale docs as of 2026-12-01. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
+These notes match the Swale docs as of 2026-12-03. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
