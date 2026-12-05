@@ -4,7 +4,7 @@ description: "Writes and changes Swale workflow definitions, the YAML files that
 license: MIT
 metadata:
   source: "https://docs.swale.io"
-  updated: "2026-12-03"
+  updated: "2026-12-05"
 ---
 
 # Swale workflow files
@@ -18,8 +18,9 @@ A workflow definition is a YAML file. Its `blocks` hold tasks, and each task tha
 3. `compute_type` names one of the [compute types](https://docs.swale.io/explanation/core-concepts.md#compute-types), spelled exactly, and a task can set its own.
 4. A task's `args` give values to the inputs its task definition declares, and may hold expressions such as `${{inputs.<name>}}` and `${{tasks.<key>.outputs.<name>}}`. [Expression language](https://docs.swale.io/reference/expression-language.md) lists what an expression can read, and [Expression functions](https://docs.swale.io/reference/expression-functions.md) its functions.
 5. For a branch or a loop, [Control flow](https://docs.swale.io/reference/control-flow.md) describes if tasks and `for_each` tasks.
-6. A secret reaches a task as `${{secrets.<name>}}` in one of its `args`. [Use secrets in workflows](https://docs.swale.io/how-to-guides/use-secrets-in-workflows.md) says where the secret comes from.
-7. A task whose image is on a private registry gives the credentials to pull it in `image_credentials`; see [Use a task image from a private registry](https://docs.swale.io/how-to-guides/use-a-task-image-from-a-private-registry.md).
+6. A secret reaches a task as `${{secrets.<name>}}` in one of its `args` or its `env`. A `${{...}}` in a script's text becomes part of the script, so a value the author does not control is safer in the task's `env`, read in the script as `"$NAME"`. [Use secrets in workflows](https://docs.swale.io/how-to-guides/use-secrets-in-workflows.md) says where the secret comes from.
+7. `env` declares environment variables on the workflow, a block or a task, and a task gets every level around it, the closest winning. A value a task exports with `WORKFLOW_ENV` reaches a later task's container only when the workflow declares it, as `NAME: ${{env.NAME}}`; [Environment variables](https://docs.swale.io/reference/workflow-definition-syntax.md#environment-variables) gives the rules.
+8. A task whose image is on a private registry gives the credentials to pull it in `image_credentials`; see [Use a task image from a private registry](https://docs.swale.io/how-to-guides/use-a-task-image-from-a-private-registry.md).
 
 To find a task definition to run, the `swale-cli` skill can list the account's own, and public ones are on Swale Hub.
 
@@ -44,7 +45,7 @@ Uploading the file and starting a run are the `swale-cli` skill's work. A task d
 
 Each link opens the page's Markdown copy.
 
-- [Workflow definition syntax](https://docs.swale.io/reference/workflow-definition-syntax.md): Defines the YAML format of a workflow definition, with its fields, inputs, blocks, task properties, dependencies, image credentials and upload checks.
+- [Workflow definition syntax](https://docs.swale.io/reference/workflow-definition-syntax.md): Defines a workflow definition's YAML format: fields, inputs, blocks, task properties, environment variables, dependencies, image credentials and upload checks.
 - [Expression language](https://docs.swale.io/reference/expression-language.md): Defines the ${{ }} expression syntax, the values an expression can read, and its operators, literals, property and index access, and truthiness.
 - [Expression functions](https://docs.swale.io/reference/expression-functions.md): Lists the functions an expression can call, such as format, contains, startsWith, toJSON and fromJSON, with their arguments and results.
 - [Control flow](https://docs.swale.io/reference/control-flow.md): Gives the syntax, rules and run-time behaviour of the if and for_each control tasks, and how they appear in a run's Workflow Graph.
@@ -54,7 +55,7 @@ Each link opens the page's Markdown copy.
 - [Use expressions in task arguments](https://docs.swale.io/how-to-guides/use-expressions-in-task-arguments.md): Pass run inputs, other tasks' outputs, functions and fallbacks into a task's arguments with expressions.
 - [Use conditional logic in workflows](https://docs.swale.io/how-to-guides/use-conditional-logic-in-workflows.md): Branch a workflow with an if task, on another task's output or on a run input, and check which branch a run took.
 - [Iterate over a list with for_each](https://docs.swale.io/how-to-guides/iterate-over-a-list-with-for-each.md): Run a block of tasks once for each item in a list, from another task's output or a run input, and inspect each iteration.
-- [Use secrets in workflows](https://docs.swale.io/how-to-guides/use-secrets-in-workflows.md): Pass a secret's value to a task through its arguments, check that the value is masked in the task's log, and override an account secret for one project.
+- [Use secrets in workflows](https://docs.swale.io/how-to-guides/use-secrets-in-workflows.md): Pass a secret to a task's arguments or a script's environment, check that the value is masked in the task's log, and override an account secret for one project.
 - [Use a task image from a private registry](https://docs.swale.io/how-to-guides/use-a-task-image-from-a-private-registry.md): Keep a private registry's username and password in secrets, and give a workflow's task the credentials to pull its image.
 - [Cache files between runs](https://docs.swale.io/how-to-guides/cache-files-between-runs.md): Use a repository tag as a cache for dependencies and build outputs that a workflow would otherwise rebuild on every run.
 - [Import a workflow from GitHub](https://docs.swale.io/how-to-guides/import-workflow-from-github.md): Import a workflow definition from a file in a connected GitHub repository, and re-import it when the file changes.
@@ -63,4 +64,4 @@ Each link opens the page's Markdown copy.
 
 ---
 
-These notes match the Swale docs as of 2026-12-03. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
+These notes match the Swale docs as of 2026-12-05. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
