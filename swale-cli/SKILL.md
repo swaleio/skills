@@ -4,7 +4,7 @@ description: "Runs the swale CLI to work with Swale, a platform that runs workfl
 license: MIT
 metadata:
   source: "https://docs.swale.io"
-  updated: "2026-12-03"
+  updated: "2026-12-13"
 ---
 
 # Swale CLI
@@ -22,7 +22,7 @@ Swale runs workflows of containers. With the `swale` CLI an agent can do from a 
 - Every command exits `0` when it succeeds and non-zero when it fails, as [Exit codes](https://docs.swale.io/reference/cli-reference.md#exit-codes) describes. An empty list is a success.
 - Projects, repositories and task definitions have names; workflows, runs and tasks have IDs. `swale workflow create` prints the new workflow's ID, `swale workflow run start` the run's, and `swale workflow run task list` lists a run's tasks with theirs.
 - A secret's value is the user's to give: please ask them to run `swale secret account add` or `swale secret project add` in their own terminal, which asks them for the value, rather than paste it into the chat.
-- An unknown command or option can mean the installed CLI is older than these docs. Running the installer again upgrades it; see [Install the CLI](https://docs.swale.io/reference/install-cli.md).
+- An unknown command or option can mean the installed CLI is older than these docs; [Install the CLI](https://docs.swale.io/reference/install-cli.md) says how to upgrade each kind of install.
 
 ## Files and tags
 
@@ -76,7 +76,7 @@ Writing or changing a workflow file is the `swale-workflows` skill's work, and a
 
 Each link opens the page's Markdown copy.
 
-- [Install the CLI](https://docs.swale.io/reference/install-cli.md): Install the Swale CLI with the installer, Homebrew, a downloaded binary, GitHub Actions or a container, and verify what you downloaded.
+- [Install the CLI](https://docs.swale.io/reference/install-cli.md): Install the Swale CLI with the installer, Homebrew, npm, a downloaded binary, GitHub Actions or a container, and verify what you downloaded.
 - [Log in with the CLI](https://docs.swale.io/tutorials/log-in-with-the-cli.md): Create a personal access token in the platform UI and use it to log the CLI in to your account.
 - [CLI reference](https://docs.swale.io/reference/cli-reference.md): Lists every Swale CLI command with its arguments and options, plus the repository target format, environment variables, prompts and exit codes.
 - [Switch between accounts](https://docs.swale.io/how-to-guides/switch-between-accounts.md): Move between your personal account and the organizations you belong to, in the platform UI and in the CLI.
@@ -96,4 +96,4 @@ Each link opens the page's Markdown copy.
 
 ---
 
-These notes match the Swale docs as of 2026-12-03. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
+These notes match the Swale docs as of 2026-12-13. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.

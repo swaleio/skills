@@ -12,7 +12,7 @@ npx skills add swaleio/skills --skill '*'
 
 ## About this repository
 
-The skills are generated from the [Swale docs](https://docs.swale.io) and published here with each release of the docs, so a change made here would be replaced. Please report a problem in this repository's issues.
+The skills are generated from the [Swale docs](https://docs.swale.io) and published here with each release of the docs, so a change made here would be replaced. Report a problem in [swaleio/feedback](https://github.com/swaleio/feedback), and ask questions in [Discussions](https://github.com/orgs/swaleio/discussions).
 
 ## License
 
