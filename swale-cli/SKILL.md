@@ -4,7 +4,7 @@ description: "Runs the swale CLI to work with Swale, a platform that runs workfl
 license: MIT
 metadata:
   source: "https://docs.swale.io"
-  updated: "2026-12-13"
+  updated: "2026-12-14"
 ---
 
 # Swale CLI
@@ -96,4 +96,4 @@ Each link opens the page's Markdown copy.
 
 ---
 
-These notes match the Swale docs as of 2026-12-13. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
+These notes match the Swale docs as of 2026-12-14. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
