@@ -4,7 +4,7 @@ description: "Runs the swale CLI to work with Swale, a platform that runs workfl
 license: MIT
 metadata:
   source: "https://docs.swale.io"
-  updated: "2026-12-14"
+  updated: "2026-12-15"
 ---
 
 # Swale CLI
@@ -20,13 +20,14 @@ Swale runs workflows of containers. With the `swale` CLI an agent can do from a 
 
 - An agent's shell is usually not a terminal, so the CLI prompts for nothing: please pass every value a command needs as an option. A delete, a remove or a visibility change also needs `--yes`; please add it only once the user has agreed to that step.
 - Every command exits `0` when it succeeds and non-zero when it fails, as [Exit codes](https://docs.swale.io/reference/cli-reference.md#exit-codes) describes. An empty list is a success.
+- A command writes its result to standard output and each error to standard error, as a line starting with `Error:`, so the output can be read as the result alone, as [Output and errors](https://docs.swale.io/reference/cli-reference.md#output-and-errors) describes.
 - Projects, repositories and task definitions have names; workflows, runs and tasks have IDs. `swale workflow create` prints the new workflow's ID, `swale workflow run start` the run's, and `swale workflow run task list` lists a run's tasks with theirs.
 - A secret's value is the user's to give: please ask them to run `swale secret account add` or `swale secret project add` in their own terminal, which asks them for the value, rather than paste it into the chat.
 - An unknown command or option can mean the installed CLI is older than these docs; [Install the CLI](https://docs.swale.io/reference/install-cli.md) says how to upgrade each kind of install.
 
 ## Files and tags
 
-`swale push <project>/<repo>[:<tag>] --path <path>` uploads files to a repository and `swale pull <project>/<repo>[:<tag>] --path <path>` downloads them, the tag defaulting to `latest`. Pushing to a tag that exists replaces what it holds. [Push and pull files](https://docs.swale.io/how-to-guides/push-and-pull-files.md) and [Manage tags](https://docs.swale.io/how-to-guides/manage-tags.md) cover the rest.
+`swale push <project>/<repo>[:<tag>] --path <path>` uploads files to a repository and `swale pull <project>/<repo>[:<tag>] --path <path>` downloads them, the tag defaulting to `latest`. Pushing to a tag that exists replaces what it holds. A missing repository or tag fails the pull unless it is given `--ignore-not-found`, which makes it a success that pulls nothing, for files a workflow keeps between runs; `swale tag delete` takes the same option. [Push and pull files](https://docs.swale.io/how-to-guides/push-and-pull-files.md) and [Manage tags](https://docs.swale.io/how-to-guides/manage-tags.md) cover the rest.
 
 ## A run, start to finish
 
@@ -78,7 +79,7 @@ Each link opens the page's Markdown copy.
 
 - [Install the CLI](https://docs.swale.io/reference/install-cli.md): Install the Swale CLI with the installer, Homebrew, npm, a downloaded binary, GitHub Actions or a container, and verify what you downloaded.
 - [Log in with the CLI](https://docs.swale.io/tutorials/log-in-with-the-cli.md): Create a personal access token in the platform UI and use it to log the CLI in to your account.
-- [CLI reference](https://docs.swale.io/reference/cli-reference.md): Lists every Swale CLI command with its arguments and options, plus the repository target format, environment variables, prompts and exit codes.
+- [CLI reference](https://docs.swale.io/reference/cli-reference.md): Lists every Swale CLI command with its arguments and options, plus the repository target format, environment variables, prompts, output and errors, and exit codes.
 - [Switch between accounts](https://docs.swale.io/how-to-guides/switch-between-accounts.md): Move between your personal account and the organizations you belong to, in the platform UI and in the CLI.
 - [Create and manage projects](https://docs.swale.io/how-to-guides/create-and-manage-projects.md): Create, list, rename, delete and restore projects, and change the workflow storage size a project's runs get.
 - [Create and manage repositories](https://docs.swale.io/how-to-guides/create-and-manage-repositories.md): Create, list, delete and restore the repositories that keep a project's files.
@@ -96,4 +97,4 @@ Each link opens the page's Markdown copy.
 
 ---
 
-These notes match the Swale docs as of 2026-12-14. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
+These notes match the Swale docs as of 2026-12-15. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
