@@ -4,7 +4,7 @@ description: "Writes and changes Swale workflow definitions, the YAML files that
 license: MIT
 metadata:
   source: "https://docs.swale.io"
-  updated: "2026-12-14"
+  updated: "2026-12-15"
 ---
 
 # Swale workflow files
@@ -17,10 +17,12 @@ A workflow definition is a YAML file. Its `blocks` hold tasks, and each task tha
 2. `uses` names a task definition by its address, `<account>/<task-definition>@<version>`, where `<task-definition>` is the name it was published under, not the title in its file.
 3. `compute_type` names one of the [compute types](https://docs.swale.io/explanation/core-concepts.md#compute-types), spelled exactly, and a task can set its own.
 4. A task's `args` give values to the inputs its task definition declares, and may hold expressions such as `${{inputs.<name>}}` and `${{tasks.<key>.outputs.<name>}}`. [Expression language](https://docs.swale.io/reference/expression-language.md) lists what an expression can read, and [Expression functions](https://docs.swale.io/reference/expression-functions.md) its functions.
-5. For a branch or a loop, [Control flow](https://docs.swale.io/reference/control-flow.md) describes if tasks and `for_each` tasks.
-6. A secret reaches a task as `${{secrets.<name>}}` in one of its `args` or its `env`. A `${{...}}` in a script's text becomes part of the script, so a value the author does not control is safer in the task's `env`, read in the script as `"$NAME"`. [Use secrets in workflows](https://docs.swale.io/how-to-guides/use-secrets-in-workflows.md) says where the secret comes from.
-7. `env` declares environment variables on the workflow, a block or a task, and a task gets every level around it, the closest winning. A value a task exports with `WORKFLOW_ENV` reaches a later task's container only when the workflow declares it, as `NAME: ${{env.NAME}}`; [Environment variables](https://docs.swale.io/reference/workflow-definition-syntax.md#environment-variables) gives the rules.
-8. A task whose image is on a private registry gives the credentials to pull it in `image_credentials`; see [Use a task image from a private registry](https://docs.swale.io/how-to-guides/use-a-task-image-from-a-private-registry.md).
+5. An expression reads the run's account and project names, and its workflow, run and task IDs, as `${{env.WORKFLOW_ACCOUNT_NAME}}`, `${{env.WORKFLOW_PROJECT_NAME}}`, `${{env.WORKFLOW_ID}}`, `${{env.WORKFLOW_RUN_ID}}` and `${{env.WORKFLOW_TASK_ID}}`, so a workflow need not hardcode them. Every task's container already receives them as [platform variables](https://docs.swale.io/reference/task-definition-syntax.md#platform-variables), so a script reads `"$WORKFLOW_PROJECT_NAME"` with no `env` entry, and an `env` entry with a `WORKFLOW_` name is ignored.
+6. For a branch or a loop, [Control flow](https://docs.swale.io/reference/control-flow.md) describes if tasks and `for_each` tasks.
+7. A secret reaches a task as `${{secrets.<name>}}` in one of its `args` or its `env`. A `${{...}}` in a script's text becomes part of the script, so a value the author does not control is safer in the task's `env`, read in the script as `"$NAME"`. [Use secrets in workflows](https://docs.swale.io/how-to-guides/use-secrets-in-workflows.md) says where the secret comes from.
+8. A task that runs the CLI on the run's own project can get the account name and the workflow run token as `args`, `${{env.WORKFLOW_ACCOUNT_NAME}}` and `${{secrets.WORKFLOW_TOKEN}}`, and its task definition sets them as `SWALE_ACCOUNT_NAME` and `SWALE_ACCOUNT_TOKEN`, where the CLI reads them; [Give the task the CLI's credentials](https://docs.swale.io/how-to-guides/cache-files-between-runs.md#give-the-task-the-clis-credentials) shows both files. The token reaches only the run's own project, as [Workflow run token](https://docs.swale.io/reference/permissions-and-restrictions.md#workflow-run-token) describes.
+9. `env` declares environment variables on the workflow, a block or a task, and a task gets every level around it, the closest winning. A value a task exports with `WORKFLOW_ENV` reaches a later task's container only when the workflow declares it, as `NAME: ${{env.NAME}}`; [Environment variables](https://docs.swale.io/reference/workflow-definition-syntax.md#environment-variables) gives the rules.
+10. A task whose image is on a private registry gives the credentials to pull it in `image_credentials`; see [Use a task image from a private registry](https://docs.swale.io/how-to-guides/use-a-task-image-from-a-private-registry.md).
 
 To find a task definition to run, the `swale-cli` skill can list the account's own, and public ones are on Swale Hub.
 
@@ -49,6 +51,7 @@ Each link opens the page's Markdown copy.
 - [Expression language](https://docs.swale.io/reference/expression-language.md): Defines the ${{ }} expression syntax, the values an expression can read, and its operators, literals, property and index access, and truthiness.
 - [Expression functions](https://docs.swale.io/reference/expression-functions.md): Lists the functions an expression can call, such as format, contains, startsWith, toJSON and fromJSON, with their arguments and results.
 - [Control flow](https://docs.swale.io/reference/control-flow.md): Gives the syntax, rules and run-time behaviour of the if and for_each control tasks, and how they appear in a run's Workflow Graph.
+- [Task definition syntax](https://docs.swale.io/reference/task-definition-syntax.md): Defines the Markdown format of a task definition, its frontmatter fields, inputs, outputs, container, environment, runtime storage, versions and visibility.
 - [Core concepts](https://docs.swale.io/explanation/core-concepts.md): Swale is made of accounts, projects, repositories, workflows, runs, tasks, task definitions and compute types; this shows how they fit together.
 - [How expressions work](https://docs.swale.io/explanation/how-expressions-work.md): Expressions are resolved when each task starts, and every value they read is text, which shapes comparisons and truthiness.
 - [How control flow works](https://docs.swale.io/explanation/how-control-flow-works.md): A workflow's tasks are grouped in blocks, and if and for_each tasks run a block inside themselves; this is how outputs and failures cross blocks.
@@ -64,4 +67,4 @@ Each link opens the page's Markdown copy.
 
 ---
 
-These notes match the Swale docs as of 2026-12-14. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
+These notes match the Swale docs as of 2026-12-15. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
