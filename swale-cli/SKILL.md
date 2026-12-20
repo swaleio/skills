@@ -4,7 +4,7 @@ description: "Runs the swale CLI to work with Swale, a platform that runs workfl
 license: MIT
 metadata:
   source: "https://docs.swale.io"
-  updated: "2026-12-17"
+  updated: "2026-12-20"
 ---
 
 # Swale CLI
@@ -91,10 +91,10 @@ Each link opens the page's Markdown copy.
 - [View and stream task logs](https://docs.swale.io/how-to-guides/view-and-stream-task-logs.md): Read a task's log in the platform UI, or fetch and follow it live with the CLI.
 - [Manage account secrets](https://docs.swale.io/how-to-guides/manage-account-secrets.md): Create, list, update and delete account secrets, and choose which of the account's projects may use each one.
 - [Manage project secrets](https://docs.swale.io/how-to-guides/manage-project-secrets.md): Create, list, update and delete a project's own secrets, and see which account secrets the project can use.
-- [Run and task lifecycle](https://docs.swale.io/reference/run-and-task-lifecycle.md): Runs and tasks move through eight statuses; this lists what each means, how failure and canceling spread, and when compute and storage are measured.
+- [Run and task lifecycle](https://docs.swale.io/reference/run-and-task-lifecycle.md): Runs and tasks move through nine statuses; this lists what each means, how failure and canceling spread, and when compute and storage are measured.
 - [Limits and quotas](https://docs.swale.io/reference/limits-and-quotas.md): Lists how many runs and tasks an account can have going at once, how long a task waits for room, and the size and name limits.
 - [Billing](https://docs.swale.io/reference/billing.md): Lists each billed dimension's unit and price, what each billing status blocks, when usage is invoiced, and what deleting content or an account does to billing.
 
 ---
 
-These notes match the Swale docs as of 2026-12-17. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
+These notes match the Swale docs as of 2026-12-20. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
