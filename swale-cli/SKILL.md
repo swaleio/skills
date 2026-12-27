@@ -1,15 +1,15 @@
 ---
 name: swale-cli
-description: "Runs the swale CLI to work with Swale, a platform that runs workflows of containers. Covers checking the login, projects and repositories, pushing and pulling files, tags, uploading workflows, publishing task definition versions, starting and following workflow runs, reading task logs, and secrets. Use when the user asks to do something on Swale, or to run, check or debug a Swale workflow run."
+description: "Runs the swale CLI to work with Swale, a platform that runs workflows of containers. Covers checking the login, projects and repositories, pushing and pulling files, tags, uploading workflows, publishing task definition versions, starting, following and canceling workflow runs, reading task logs, and secrets. Use when the user asks to do something on Swale, or to run, check or debug a Swale workflow run."
 license: MIT
 metadata:
   source: "https://docs.swale.io"
-  updated: "2026-12-20"
+  updated: "2026-12-27"
 ---
 
 # Swale CLI
 
-Swale runs workflows of containers. With the `swale` CLI an agent can do from a terminal what a user does on Swale: work in projects and repositories, move files, upload workflows, publish task definition versions, and start and follow runs. A few things only the platform UI does; the credentials notes below name them.
+Swale runs workflows of containers. With the `swale` CLI an agent can do from a terminal what a user does on Swale: work in projects and repositories, move files, upload workflows, publish task definition versions, and start, follow and cancel runs. A few things only the platform UI does; the credentials notes below name them.
 
 ## Before the first command
 
@@ -18,7 +18,7 @@ Swale runs workflows of containers. With the `swale` CLI an agent can do from a 
 
 ## Running commands
 
-- An agent's shell is usually not a terminal, so the CLI prompts for nothing: please pass every value a command needs as an option. A delete, a remove or a visibility change also needs `--yes`; please add it only once the user has agreed to that step.
+- An agent's shell is usually not a terminal, so the CLI prompts for nothing: please pass every value a command needs as an option. A delete, a remove, a visibility change or canceling a run also needs `--yes`; please add it only once the user has agreed to that step.
 - Every command exits `0` when it succeeds and non-zero when it fails, as [Exit codes](https://docs.swale.io/reference/cli-reference.md#exit-codes) describes. An empty list is a success.
 - A command writes its result to standard output and each error to standard error, as a line starting with `Error:`, so the output can be read as the result alone, as [Output and errors](https://docs.swale.io/reference/cli-reference.md#output-and-errors) describes.
 - Projects, repositories and task definitions have names; workflows, runs and tasks have IDs. `swale workflow create` prints the new workflow's ID, `swale workflow run start` the run's, and `swale workflow run task list` lists a run's tasks with theirs.
@@ -33,8 +33,10 @@ Swale runs workflows of containers. With the `swale` CLI an agent can do from a 
 
 1. `swale workflow create --project-name <project> --file <path>` uploads a workflow file, and `swale workflow update --project-name <project> --workflow-id <id> --file <path>` replaces one uploaded before.
 2. `swale workflow run start --project-name <project> --workflow-id <id>` starts a run, with `--input <key>=<value>` for each input to set; the inputs left out take the workflow's defaults.
-3. `swale workflow run list --project-name <project> --workflow-id <id>` shows the run's status, and `swale workflow run task list --project-name <project> --workflow-id <id> --run-id <id>` lists its tasks.
+3. `swale workflow run list --project-name <project> --workflow-id <id>` shows the run's status, and `swale workflow run task list --project-name <project> --workflow-id <id> --run-id <id>` lists its tasks. `swale workflow run wait --project-name <project> --workflow-id <id> --run-id <id>` waits for the run to end and exits `0` only if it ended **Complete**; `--wait` on `swale workflow run start` does the same for the run it starts.
 4. `swale workflow run task logs --project-name <project> --workflow-id <id> --run-id <id> --task-id <id> --follow` streams a task's log and exits once the log is complete, or at once if the task has not started yet. [View and stream task logs](https://docs.swale.io/how-to-guides/view-and-stream-task-logs.md) covers the rest.
+
+`swale workflow run cancel --project-name <project> --workflow-id <id> --run-id <id>` cancels a run.
 
 When a run fails, the failed task's log and [Run and task lifecycle](https://docs.swale.io/reference/run-and-task-lifecycle.md) usually say why.
 
@@ -87,7 +89,7 @@ Each link opens the page's Markdown copy.
 - [Manage tags](https://docs.swale.io/how-to-guides/manage-tags.md): List a repository's tags, point a new tag at an existing snapshot, replace a tag, and delete one.
 - [Create and manage workflows](https://docs.swale.io/how-to-guides/create-and-manage-workflows.md): Create a workflow from a YAML file, replace its definition with a new file, check what was saved, and delete a workflow.
 - [Create and manage task definitions](https://docs.swale.io/how-to-guides/create-and-manage-task-definitions.md): Create a task definition, publish versions, list and inspect them, make one public or private, and delete a version or a whole task definition.
-- [Start and manage workflow runs](https://docs.swale.io/how-to-guides/start-and-manage-workflow-runs.md): Start a run of a workflow with its inputs, follow its tasks as they run, cancel it, and delete it once it has ended.
+- [Start and manage workflow runs](https://docs.swale.io/how-to-guides/start-and-manage-workflow-runs.md): Start a run of a workflow with its inputs, follow its tasks as they run, wait for it to end, cancel it, and delete it once it has ended.
 - [View and stream task logs](https://docs.swale.io/how-to-guides/view-and-stream-task-logs.md): Read a task's log in the platform UI, or fetch and follow it live with the CLI.
 - [Manage account secrets](https://docs.swale.io/how-to-guides/manage-account-secrets.md): Create, list, update and delete account secrets, and choose which of the account's projects may use each one.
 - [Manage project secrets](https://docs.swale.io/how-to-guides/manage-project-secrets.md): Create, list, update and delete a project's own secrets, and see which account secrets the project can use.
@@ -97,4 +99,4 @@ Each link opens the page's Markdown copy.
 
 ---
 
-These notes match the Swale docs as of 2026-12-20. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
+These notes match the Swale docs as of 2026-12-27. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.

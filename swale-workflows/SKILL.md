@@ -4,12 +4,12 @@ description: "Writes and changes Swale workflow definitions, the YAML files that
 license: MIT
 metadata:
   source: "https://docs.swale.io"
-  updated: "2026-12-20"
+  updated: "2026-12-27"
 ---
 
 # Swale workflow files
 
-A workflow definition is a YAML file. Its `blocks` hold tasks, and each task that runs a container names a task definition in `uses`. Within a block, `start_on` orders the tasks, and `terminate_on` stops a task once the tasks it lists finish. An if task and a `for_each` task run no container: one chooses a block to enter, the other runs a block for each item of a list.
+A workflow definition is a YAML file. Its `blocks` hold tasks, and each task that runs a container names a task definition in `uses`. Within a block, `start_on` orders the tasks, and `terminate_on` stops a task once the tasks it lists finish. An `if` task and a `for_each` task run no container: one chooses a block to enter, the other runs a block for each item of a list.
 
 ## Writing a workflow file
 
@@ -18,7 +18,7 @@ A workflow definition is a YAML file. Its `blocks` hold tasks, and each task tha
 3. `compute_type` names one of the [compute types](https://docs.swale.io/explanation/core-concepts.md#compute-types), spelled exactly, and a task can set its own.
 4. A task's `args` give values to the inputs its task definition declares, and may hold expressions such as `${{inputs.<name>}}` and `${{tasks.<key>.outputs.<name>}}`. [Expression language](https://docs.swale.io/reference/expression-language.md) lists what an expression can read, and [Expression functions](https://docs.swale.io/reference/expression-functions.md) its functions.
 5. An expression reads the run's account and project names, and its workflow, run and task IDs, as `${{env.WORKFLOW_ACCOUNT_NAME}}`, `${{env.WORKFLOW_PROJECT_NAME}}`, `${{env.WORKFLOW_ID}}`, `${{env.WORKFLOW_RUN_ID}}` and `${{env.WORKFLOW_TASK_ID}}`, so a workflow need not hardcode them. Every task's container already receives them as [platform variables](https://docs.swale.io/reference/task-definition-syntax.md#platform-variables), so a script reads `"$WORKFLOW_PROJECT_NAME"` with no `env` entry, and an `env` entry with a `WORKFLOW_` name is ignored.
-6. For a branch or a loop, [Control flow](https://docs.swale.io/reference/control-flow.md) describes if tasks and `for_each` tasks.
+6. For a branch or a loop, [Control flow](https://docs.swale.io/reference/control-flow.md) describes `if` tasks and `for_each` tasks.
 7. A secret reaches a task as `${{secrets.<name>}}` in one of its `args` or its `env`. A `${{...}}` in a script's text becomes part of the script, so a value the author does not control is safer in the task's `env`, read in the script as `"$NAME"`. [Use secrets in workflows](https://docs.swale.io/how-to-guides/use-secrets-in-workflows.md) says where the secret comes from.
 8. A task that runs the CLI on the run's own project can get the account name and the workflow run token as `args`, `${{env.WORKFLOW_ACCOUNT_NAME}}` and `${{secrets.WORKFLOW_TOKEN}}`, and its task definition sets them as `SWALE_ACCOUNT_NAME` and `SWALE_ACCOUNT_TOKEN`, where the CLI reads them; [Give the task the CLI's credentials](https://docs.swale.io/how-to-guides/cache-files-between-runs.md#give-the-task-the-clis-credentials) shows both files. The token reaches only the run's own project, as [Workflow run token](https://docs.swale.io/reference/permissions-and-restrictions.md#workflow-run-token) describes.
 9. `env` declares environment variables on the workflow, a block or a task, and a task gets every level around it, the closest winning. A value a task exports with `WORKFLOW_ENV` reaches a later task's container only when the workflow declares it, as `NAME: ${{env.NAME}}`; [Environment variables](https://docs.swale.io/reference/workflow-definition-syntax.md#environment-variables) gives the rules.
@@ -67,4 +67,4 @@ Each link opens the page's Markdown copy.
 
 ---
 
-These notes match the Swale docs as of 2026-12-20. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
+These notes match the Swale docs as of 2026-12-27. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
