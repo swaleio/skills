@@ -4,7 +4,7 @@ description: "Writes and changes Swale workflow definitions, the YAML files that
 license: MIT
 metadata:
   source: "https://docs.swale.io"
-  updated: "2026-12-27"
+  updated: "2026-12-30"
 ---
 
 # Swale workflow files
@@ -20,9 +20,10 @@ A workflow definition is a YAML file. Its `blocks` hold tasks, and each task tha
 5. An expression reads the run's account and project names, and its workflow, run and task IDs, as `${{env.WORKFLOW_ACCOUNT_NAME}}`, `${{env.WORKFLOW_PROJECT_NAME}}`, `${{env.WORKFLOW_ID}}`, `${{env.WORKFLOW_RUN_ID}}` and `${{env.WORKFLOW_TASK_ID}}`, so a workflow need not hardcode them. Every task's container already receives them as [platform variables](https://docs.swale.io/reference/task-definition-syntax.md#platform-variables), so a script reads `"$WORKFLOW_PROJECT_NAME"` with no `env` entry, and an `env` entry with a `WORKFLOW_` name is ignored.
 6. For a branch or a loop, [Control flow](https://docs.swale.io/reference/control-flow.md) describes `if` tasks and `for_each` tasks.
 7. A secret reaches a task as `${{secrets.<name>}}` in one of its `args` or its `env`. A `${{...}}` in a script's text becomes part of the script, so a value the author does not control is safer in the task's `env`, read in the script as `"$NAME"`. [Use secrets in workflows](https://docs.swale.io/how-to-guides/use-secrets-in-workflows.md) says where the secret comes from.
-8. A task that runs the CLI on the run's own project can get the account name and the workflow run token as `args`, `${{env.WORKFLOW_ACCOUNT_NAME}}` and `${{secrets.WORKFLOW_TOKEN}}`, and its task definition sets them as `SWALE_ACCOUNT_NAME` and `SWALE_ACCOUNT_TOKEN`, where the CLI reads them; [Give the task the CLI's credentials](https://docs.swale.io/how-to-guides/cache-files-between-runs.md#give-the-task-the-clis-credentials) shows both files. The token reaches only the run's own project, as [Workflow run token](https://docs.swale.io/reference/permissions-and-restrictions.md#workflow-run-token) describes.
+8. A workflow moves files between a repository and the run's shared workspace with two ready-made task definitions, [`swaleio/swale-pull`](https://hub.swale.io/swaleio/swale-pull) and [`swaleio/swale-push`](https://hub.swale.io/swaleio/swale-push). For the run's own project, their `account` is `${{env.WORKFLOW_ACCOUNT_NAME}}` and their `token` is `${{secrets.WORKFLOW_TOKEN}}`; [Cache files between runs](https://docs.swale.io/how-to-guides/cache-files-between-runs.md) shows both in whole workflows. That token reaches only the run's own project, as [Workflow run token](https://docs.swale.io/reference/permissions-and-restrictions.md#workflow-run-token) describes.
 9. `env` declares environment variables on the workflow, a block or a task, and a task gets every level around it, the closest winning. A value a task exports with `WORKFLOW_ENV` reaches a later task's container only when the workflow declares it, as `NAME: ${{env.NAME}}`; [Environment variables](https://docs.swale.io/reference/workflow-definition-syntax.md#environment-variables) gives the rules.
-10. A task whose image is on a private registry gives the credentials to pull it in `image_credentials`; see [Use a task image from a private registry](https://docs.swale.io/how-to-guides/use-a-task-image-from-a-private-registry.md).
+10. `outbound_traffic` with `internet: false` or `tasks: false`, and `workflow_storage` with `read_only` or `none`, limit what a task can reach, on the workflow or on one task, and everything is open without them. `swaleio/swale-pull` and `swaleio/swale-push` fail with the internet off, so in a workflow that turns it off, the tasks that use them set `internet: true`. [Outbound traffic](https://docs.swale.io/reference/workflow-definition-syntax.md#outbound-traffic) and [Workflow storage](https://docs.swale.io/reference/workflow-definition-syntax.md#workflow-storage) give the rules.
+11. A task whose image is on a private registry gives the credentials to pull it in `image_credentials`; see [Use a task image from a private registry](https://docs.swale.io/how-to-guides/use-a-task-image-from-a-private-registry.md).
 
 To find a task definition to run, the `swale-cli` skill can list the account's own, and public ones are on Swale Hub.
 
@@ -47,7 +48,7 @@ Uploading the file and starting a run are the `swale-cli` skill's work. A task d
 
 Each link opens the page's Markdown copy.
 
-- [Workflow definition syntax](https://docs.swale.io/reference/workflow-definition-syntax.md): Defines a workflow definition's YAML format: fields, inputs, blocks, task properties, environment variables, dependencies, image credentials and upload checks.
+- [Workflow definition syntax](https://docs.swale.io/reference/workflow-definition-syntax.md): Defines a workflow definition's YAML format: its fields, task properties, environment variables, network and storage limits, dependencies and upload checks.
 - [Expression language](https://docs.swale.io/reference/expression-language.md): Defines the ${{ }} expression syntax, the values an expression can read, and its operators, literals, property and index access, and truthiness.
 - [Expression functions](https://docs.swale.io/reference/expression-functions.md): Lists the functions an expression can call, such as format, contains, startsWith, toJSON and fromJSON, with their arguments and results.
 - [Control flow](https://docs.swale.io/reference/control-flow.md): Gives the syntax, rules and run-time behaviour of the if and for_each control tasks, and how they appear in a run's Workflow Graph.
@@ -67,4 +68,4 @@ Each link opens the page's Markdown copy.
 
 ---
 
-These notes match the Swale docs as of 2026-12-27. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
+These notes match the Swale docs as of 2026-12-30. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.

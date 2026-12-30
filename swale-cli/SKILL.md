@@ -4,7 +4,7 @@ description: "Runs the swale CLI to work with Swale, a platform that runs workfl
 license: MIT
 metadata:
   source: "https://docs.swale.io"
-  updated: "2026-12-27"
+  updated: "2026-12-29"
 ---
 
 # Swale CLI
@@ -27,7 +27,7 @@ Swale runs workflows of containers. With the `swale` CLI an agent can do from a 
 
 ## Files and tags
 
-`swale push <project>/<repo>[:<tag>] --path <path>` uploads files to a repository and `swale pull <project>/<repo>[:<tag>] --path <path>` downloads them, the tag defaulting to `latest`. Pushing to a tag that exists replaces what it holds. A missing repository or tag fails the pull unless it is given `--ignore-not-found`, which makes it a success that pulls nothing, for files a workflow keeps between runs; `swale tag delete` takes the same option. [Push and pull files](https://docs.swale.io/how-to-guides/push-and-pull-files.md) and [Manage tags](https://docs.swale.io/how-to-guides/manage-tags.md) cover the rest.
+`swale push <project>/<repo>[:<tag>] --path <path>` uploads files to a repository and `swale pull <project>/<repo>[:<tag>] --path <path>` downloads them, the tag defaulting to `latest`. Pushing to a tag that exists replaces what it holds. A missing repository or tag fails the pull unless it is given `--ignore-not-found`, which makes it a success that pulls nothing; `swale tag delete` takes the same option. [Push and pull files](https://docs.swale.io/how-to-guides/push-and-pull-files.md) and [Manage tags](https://docs.swale.io/how-to-guides/manage-tags.md) cover the rest.
 
 ## A run, start to finish
 
@@ -51,7 +51,7 @@ Writing or changing a workflow file is the `swale-workflows` skill's work, and a
 
 ## Facts that are easy to get wrong, about the CLI
 
-- Files reach a repository and leave it only through the CLI, with `swale push` and `swale pull`. The platform UI cannot upload or download repository files.
+- Files reach a repository and leave it only by push and pull: with `swale push` and `swale pull` on a machine or in a CI job, and with the task definitions `swaleio/swale-push` and `swaleio/swale-pull` in a workflow. The platform UI cannot upload or download repository files.
 - When `SWALE_ACCOUNT_NAME` and `SWALE_ACCOUNT_TOKEN` are set, every command uses that account and token instead of the ones the CLI stored.
 - Without a terminal, the CLI asks for nothing: a command that needs a value or a confirmation fails and says what it needs.
 - The [CLI reference](https://docs.swale.io/reference/cli-reference.md) lists every command with its options. Please look an option up there rather than guess it.
@@ -99,4 +99,4 @@ Each link opens the page's Markdown copy.
 
 ---
 
-These notes match the Swale docs as of 2026-12-27. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
+These notes match the Swale docs as of 2026-12-29. The pages they link are kept current: where a page and these notes disagree, the page is right, and the user can update the installed skills with `npx skills update`.
